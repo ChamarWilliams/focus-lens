@@ -1,0 +1,45 @@
+/*
+ * Focus Lens design tokens.
+ * Layout scale, neutrals and radii follow the brief. The brand accents are
+ * Focus Lens's own (tangerine + sky), not another product's palette.
+ */
+:root {
+  /* Typography */
+  --fl-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --fl-font-size-base: 15px;
+  --fl-line-height-base: 1.35;
+
+  /* Surfaces & borders */
+  --fl-bg-page: #ffffff;
+  --fl-bg-subtle: #f7f7f8;
+  --fl-bg-chip: #f2f3f5;
+  --fl-border: #e5e7eb;
+  --fl-border-strong: #d1d5db;
+
+  /* Text */
+  --fl-text-primary: #111827;
+  --fl-text-secondary: #4b5563;
+  --fl-text-muted: #6b7280;
+
+  /* Brand accents */
+  --fl-accent: #ff7a45;          /* Logo mark, empty-state doodles, "New" pill */
+  --fl-accent-soft: #ffe6d9;     /* Accent badge bg */
+  --fl-accent-text: #9a3412;
+  --fl-sky-soft: #dcebff;        /* "Looking for" preference pills */
+  --fl-sky-text: #1e3a8a;
+  --fl-mint-soft: #d7f5e9;       /* Secondary positive badge */
+  --fl-mint-text: #065f46;
+  --fl-link-blue: #1d4ed8;
+  --fl-dot-blue: #2563eb;
+
+  /* Actions */
+  --fl-btn-primary-bg: #111827;
+  --fl-btn-primary-text: #ffffff;
+
+  /* Radii & layout */
+  --fl-radius-sm: 6px;
+  --fl-radius-md: 8px;
+  --fl-radius-lg: 12px;
+  --fl-sidebar-width: 212px;
+  --fl-topbar-height: 56px;
+}
