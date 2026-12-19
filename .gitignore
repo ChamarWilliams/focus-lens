@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Env / secrets
+.env
+.env.*
+.dev.vars
+.claude/settings.local.json
+
+# Common build / dependency output
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
