@@ -1,7 +1,10 @@
 import { RotateCw, X } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { OverviewTab } from './components/OverviewTab'
-import { FocusLensPlaceholder, PostsTab, ViewersTab } from './components/OtherTabs'
+import { FocusLensTab } from './components/focusLens/FocusLensTab'
+import { RoleSwitcher } from './components/focusLens/RoleSwitcher'
+import { useFocusLensState } from './components/focusLens/useFocusLensState'
+import { PostsTab, ViewersTab } from './components/OtherTabs'
 import { PeopleCard } from './components/PeopleCard'
 import { ProfileSummary } from './components/ProfileSummary'
 import { ProfileTabs } from './components/ProfileTabs'
@@ -56,6 +59,8 @@ function ProfilePage() {
   const [navOpen, setNavOpen] = useState(false)
   const [profile, setProfile] = useState<StudentProfile>(mockProfile)
   const update = useCallback((fn: (p: StudentProfile) => StudentProfile) => setProfile(fn), [])
+  const fl = useFocusLensState()
+  const onFocusLens = tab === 'focusLens'
 
   let panel
   if (demoState === 'loading') panel = <LoadingBlock />
@@ -63,7 +68,19 @@ function ProfilePage() {
   else if (tab === 'overview') panel = <OverviewTab profile={profile} update={update} />
   else if (tab === 'posts') panel = <PostsTab profile={profile} />
   else if (tab === 'viewers') panel = <ViewersTab viewers={profileViewers} />
-  else panel = <FocusLensPlaceholder />
+  else
+    panel = (
+      <FocusLensTab
+        profile={profile}
+        update={update}
+        fl={fl}
+        onGoToOverview={() => {
+          setTab('overview')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
+        onResetProfile={() => setProfile(mockProfile)}
+      />
+    )
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -100,22 +117,27 @@ function ProfilePage() {
           <TopBar profile={profile} onOpenNav={() => setNavOpen(true)} />
 
           <div className="grid flex-1 grid-cols-1 lg:grid-cols-[minmax(260px,1fr)_minmax(0,2fr)_minmax(260px,1fr)]">
-            <div className="border-b border-line lg:border-b-0 lg:border-r">
+            <div className="order-1 border-b border-line lg:order-none lg:border-b-0 lg:border-r">
               <div className="lg:sticky lg:top-9">
                 <ProfileSummary profile={profile} update={update} />
               </div>
             </div>
 
-            <main className="min-w-0 lg:border-r lg:border-line">
+            <main className="order-3 min-w-0 lg:order-none lg:border-r lg:border-line">
               <ProfileTabs active={tab} onChange={setTab} postCount={0} />
               <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
                 {panel}
               </div>
             </main>
 
-            <div className="p-5 lg:pl-3 lg:pr-4">
+            {/* On small screens the role switcher sits above the Focus Lens content. */}
+            <div className={`p-5 lg:order-none lg:pl-3 lg:pr-4 ${onFocusLens ? 'order-2 border-b border-line lg:border-b-0' : 'order-4'}`}>
               <div className="lg:sticky lg:top-14">
-                <PeopleCard people={peopleYouMightKnow} />
+                {onFocusLens && demoState !== 'loading' && demoState !== 'error' ? (
+                  <RoleSwitcher profile={profile} fl={fl} />
+                ) : (
+                  <PeopleCard people={peopleYouMightKnow} />
+                )}
               </div>
             </div>
           </div>

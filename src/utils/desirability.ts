@@ -212,16 +212,17 @@ export function desirabilityScore(
 
 /** Returns a new profile with the items' skills and projects added. */
 export function applyFocusItems(profile: StudentProfile, items: FocusPlanItem[]): StudentProfile {
-  const skills = [...profile.skills]
+  const added: string[] = []
   const projects = [...profile.projects]
   for (const item of items) {
     for (const s of item.apply.addSkills ?? []) {
-      if (!skills.some((x) => norm(x) === norm(s))) skills.push(s)
+      if (![...added, ...profile.skills].some((x) => norm(x) === norm(s))) added.push(s)
     }
     const p = item.apply.addProject
     if (p && !projects.some((x) => x.id === p.id)) projects.unshift(p)
   }
-  return { ...profile, skills, projects }
+  // New skills go first so they're visible without expanding the Skills list.
+  return { ...profile, skills: [...added, ...profile.skills], projects }
 }
 
 /** Gaps between the student and past hires, ranked by how many points each adds. */
@@ -278,8 +279,8 @@ export function buildFocusPlan(
         addProject: {
           id: `focus-${role.id}-${sig.id}`,
           name: sig.build.name,
-          role: 'Developer',
-          range: { start: { month: null, year: null }, end: { month: null, year: null }, current: true },
+          role: 'Planned project',
+          range: { start: { month: null, year: null }, end: { month: null, year: null }, current: false },
           description: sig.build.description,
           url: '',
         },

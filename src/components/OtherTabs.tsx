@@ -2,7 +2,7 @@ import { Eye } from 'lucide-react'
 import type { ProfileViewer, StudentProfile } from '../types/profile'
 import { initials } from '../utils/format'
 import { Avatar } from './Avatar'
-import { LensDoodle, NotebookDoodle } from './Doodle'
+import { NotebookDoodle } from './Doodle'
 
 export function PostsTab({ profile }: { profile: StudentProfile }) {
   return (
@@ -48,18 +48,6 @@ export function ViewersTab({ viewers }: { viewers: ProfileViewer[] }) {
           </li>
         ))}
       </ul>
-    </div>
-  )
-}
-
-export function FocusLensPlaceholder() {
-  return (
-    <div className="flex flex-col items-center px-5 py-12 text-center">
-      <LensDoodle />
-      <p className="mt-4 text-[16px] font-semibold">Focus Lens is coming in Phase 3</p>
-      <p className="mt-2 max-w-sm text-[13px] text-ink-2">
-        See how you stack up for a target role, what to work on next, and what past applicants say about each stage.
-      </p>
     </div>
   )
 }
