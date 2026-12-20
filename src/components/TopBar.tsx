@@ -1,4 +1,4 @@
-import { Bell, Menu } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { StudentProfile } from '../types/profile'
 import { initials } from '../utils/format'
@@ -30,9 +30,6 @@ export function TopBar({ profile, onOpenNav, title, children, onOpenProfile, pro
         {children}
       </div>
       <div className="flex items-center gap-3">
-        <button type="button" className="rounded-md p-1.5 text-ink hover:bg-subtle" aria-label="Notifications">
-          <Bell size={17} strokeWidth={1.75} />
-        </button>
         <button
           type="button"
           onClick={onOpenProfile}

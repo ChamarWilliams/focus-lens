@@ -15,18 +15,9 @@ export function PeopleCard({ people }: { people: Suggestion[] }) {
               <p className="truncate text-[13px] font-medium">{p.name}</p>
               <p className="truncate text-[11px] text-ink-3">{p.subtitle}</p>
             </div>
-            <button
-              type="button"
-              className="shrink-0 rounded-md border border-line px-3 py-1 text-[11px] font-medium hover:bg-subtle"
-            >
-              Message
-            </button>
           </li>
         ))}
       </ul>
-      <button type="button" className="mt-2 w-full rounded-md bg-subtle py-2 text-[13px] font-medium hover:bg-chip">
-        See more
-      </button>
     </section>
   )
 }

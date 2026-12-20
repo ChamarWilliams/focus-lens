@@ -3,18 +3,11 @@ import type { ProfileTab } from '../types/profile'
 interface ProfileTabsProps {
   active: ProfileTab
   onChange: (tab: ProfileTab) => void
-  postCount: number
 }
 
-export function ProfileTabs({ active, onChange, postCount }: ProfileTabsProps) {
+export function ProfileTabs({ active, onChange }: ProfileTabsProps) {
   const tabs: { id: ProfileTab; label: string; extra?: React.ReactNode }[] = [
     { id: 'overview', label: 'Overview' },
-    {
-      id: 'posts',
-      label: 'Posts',
-      extra: <span className="rounded bg-chip px-1.5 text-[11px] text-ink-2">{postCount}</span>,
-    },
-    { id: 'viewers', label: 'Profile viewers' },
     {
       id: 'focusLens',
       label: 'Focus Lens',

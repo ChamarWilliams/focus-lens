@@ -6,7 +6,6 @@ import { useJobsState } from './components/jobs/useJobsState'
 import { FocusLensTab } from './components/focusLens/FocusLensTab'
 import { RoleSwitcher } from './components/focusLens/RoleSwitcher'
 import { useFocusLensState } from './components/focusLens/useFocusLensState'
-import { PostsTab, ViewersTab } from './components/OtherTabs'
 import { PeopleCard } from './components/PeopleCard'
 import { ProfileSummary } from './components/ProfileSummary'
 import { ProfileTabs } from './components/ProfileTabs'
@@ -14,7 +13,7 @@ import { PrototypeBar } from './components/PrototypeBar'
 import { SideNav } from './components/SideNav'
 import { TopBar } from './components/TopBar'
 import { ToastProvider } from './components/ui/toast'
-import { mockProfile, peopleYouMightKnow, profileViewers } from './data/mockProfile'
+import { mockProfile, peopleYouMightKnow } from './data/mockProfile'
 import type { DemoState, ProfileTab, StudentProfile } from './types/profile'
 
 function LoadingBlock() {
@@ -87,8 +86,6 @@ function ProfilePage() {
   if (demoState === 'loading') panel = <LoadingBlock />
   else if (demoState === 'error') panel = <ErrorBlock onRetry={() => setDemoState('ready')} />
   else if (tab === 'overview') panel = <OverviewTab profile={profile} update={update} />
-  else if (tab === 'posts') panel = <PostsTab profile={profile} />
-  else if (tab === 'viewers') panel = <ViewersTab viewers={profileViewers} />
   else
     panel = (
       <FocusLensTab
@@ -113,7 +110,7 @@ function ProfilePage() {
 
       <div className="flex flex-1">
         <aside className="sticky top-9 hidden h-[calc(100vh-2.25rem)] w-[212px] shrink-0 border-r border-line lg:block">
-          <SideNav active={view === 'jobs' ? 'Jobs' : null} onSelect={() => goTo('jobs')} />
+          <SideNav active={view} onSelect={goTo} />
         </aside>
 
         {navOpen && (
@@ -133,7 +130,7 @@ function ProfilePage() {
               >
                 <X size={16} />
               </button>
-              <SideNav active={view === 'jobs' ? 'Jobs' : null} onSelect={() => goTo('jobs')} onNavigate={() => setNavOpen(false)} />
+              <SideNav active={view} onSelect={goTo} onNavigate={() => setNavOpen(false)} />
             </aside>
           </div>
         )}
@@ -189,7 +186,7 @@ function ProfilePage() {
               </div>
 
               <main className="order-3 min-w-0 lg:order-none lg:border-r lg:border-line">
-                <ProfileTabs active={tab} onChange={setTab} postCount={0} />
+                <ProfileTabs active={tab} onChange={setTab} />
                 <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
                   {panel}
                 </div>

@@ -9,12 +9,8 @@ import {
   CircleCheck,
   Circle,
   FileCheck,
-  Link2,
-  Mail,
   MapPin,
   Plus,
-  Share2,
-  Sparkles,
 } from 'lucide-react'
 import { useState } from 'react'
 import type { TargetRole } from '../../types/focusLens'
@@ -22,7 +18,6 @@ import type { JobListing } from '../../types/jobs'
 import type { StudentProfile } from '../../types/profile'
 import { mockFocusContext } from '../../data/mockTargetRoles'
 import { postedLabel, qualificationMet } from '../../utils/jobs'
-import { Dropdown, DropdownOption } from '../ui/Dropdown'
 import { useToast } from '../ui/toastContext'
 import { CompanyMark } from './JobList'
 
@@ -94,55 +89,6 @@ export function JobDetail({
         >
           <Bookmark size={14} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
           {saved ? 'Saved' : 'Save'}
-        </button>
-
-        <Dropdown
-          label="Share"
-          icon={<Share2 size={14} aria-hidden="true" />}
-          triggerClassName="flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-[13px] font-medium hover:bg-subtle"
-        >
-          {(close) => (
-            <div role="menu" aria-label="Share job">
-              <DropdownOption
-                role="menuitem"
-                onSelect={() => {
-                  close()
-                  notify('Link copied (prototype: nothing was copied)')
-                }}
-              >
-                <span className="flex items-center gap-2">
-                  <Link2 size={14} aria-hidden="true" /> Copy link
-                </span>
-              </DropdownOption>
-              <DropdownOption
-                role="menuitem"
-                onSelect={() => {
-                  close()
-                  notify('Prototype: no email was sent')
-                }}
-              >
-                <span className="flex items-center gap-2">
-                  <Mail size={14} aria-hidden="true" /> Share via email
-                </span>
-              </DropdownOption>
-            </div>
-          )}
-        </Dropdown>
-
-        <button
-          type="button"
-          onClick={() => notify('Prototype: applications aren’t sent')}
-          className="rounded-md bg-ink px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-ink/90"
-        >
-          Apply
-        </button>
-
-        <button
-          type="button"
-          onClick={() => notify('Prototype: resume tailoring isn’t part of this demo')}
-          className="flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-[13px] font-medium hover:bg-subtle"
-        >
-          <Sparkles size={14} aria-hidden="true" /> Tailor resume
         </button>
 
         <button

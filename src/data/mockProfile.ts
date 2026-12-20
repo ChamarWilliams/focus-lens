@@ -1,6 +1,6 @@
 // Every person, school, project and employer below is invented for this
 // prototype. None of it describes a real student.
-import type { ProfileViewer, StudentProfile, Suggestion } from '../types/profile'
+import type { StudentProfile, Suggestion } from '../types/profile'
 import { range } from '../utils/format'
 
 export const mockProfile: StudentProfile = {
@@ -190,10 +190,4 @@ export const peopleYouMightKnow: Suggestion[] = [
   { name: 'Felix Brandt', initials: 'FB', subtitle: 'Ridgecrest Alum · Computer Science' },
   { name: 'Lena Park', initials: 'LP', subtitle: 'Ridgecrest ’27 · Computer Science' },
   { name: 'Jonah Whitaker', initials: 'JW', subtitle: 'Ridgecrest ’28 · Statistics' },
-]
-
-export const profileViewers: ProfileViewer[] = [
-  { label: 'Recruiter at a data infrastructure company', detail: 'Seattle, WA', when: '2 days ago' },
-  { label: 'Ridgecrest State student', detail: 'Computer Science ’26', when: '4 days ago' },
-  { label: 'Hiring team at a health-tech startup', detail: 'Remote', when: '1 week ago' },
 ]

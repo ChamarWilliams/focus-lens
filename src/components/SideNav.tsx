@@ -2,29 +2,31 @@ import {
   Briefcase,
   Building2,
   CalendarDays,
-  Compass,
   GraduationCap,
   House,
   Inbox,
   type LucideIcon,
-  QrCode,
   Rss,
   Sparkles,
+  UserRound,
   Users,
-  Wand2,
 } from 'lucide-react'
+
+export type NavTarget = 'jobs' | 'profile'
 
 interface NavItem {
   label: string
   icon: LucideIcon
   tag?: string
-  dot?: boolean
+  /** Pages that exist in this prototype; everything else is shown muted. */
+  target?: NavTarget
 }
 
 const GROUPS: NavItem[][] = [
   [
     { label: 'Home', icon: House },
-    { label: 'Jobs', icon: Briefcase },
+    { label: 'Jobs', icon: Briefcase, target: 'jobs' },
+    { label: 'Profile', icon: UserRound, target: 'profile' },
     { label: 'Career center', icon: GraduationCap },
     { label: 'Job tools', icon: Sparkles, tag: 'Beta' },
   ],
@@ -34,10 +36,6 @@ const GROUPS: NavItem[][] = [
     { label: 'People', icon: Users },
     { label: 'Employers', icon: Building2 },
     { label: 'Feed', icon: Rss },
-  ],
-  [
-    { label: 'Skills lab', icon: Wand2, dot: true },
-    { label: 'Portfolio', icon: Compass },
   ],
 ]
 
@@ -51,15 +49,13 @@ export function LogoMark({ size = 28 }: { size?: number }) {
   )
 }
 
-export type NavTarget = 'jobs'
-
 export function SideNav({
   onNavigate,
   active,
   onSelect,
 }: {
   onNavigate?: () => void
-  active?: string | null
+  active?: NavTarget | null
   onSelect?: (target: NavTarget) => void
 }) {
   return (
@@ -71,40 +67,41 @@ export function SideNav({
       <div className="flex-1 overflow-y-auto">
         {GROUPS.map((group, i) => (
           <ul key={i} className="border-b border-line py-2 first:pt-0 last:border-b-0">
-            {group.map(({ label, icon: Icon, tag, dot }) => (
+            {group.map(({ label, icon: Icon, tag, target }) => (
               <li key={label}>
-                <a
-                  href="#"
-                  aria-current={active === label ? 'page' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    if (label === 'Jobs') onSelect?.('jobs')
-                    onNavigate?.()
-                  }}
-                  className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-ink hover:bg-subtle ${
-                    active === label ? 'bg-chip font-medium' : ''
-                  }`}
-                >
-                  <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{label}</span>
-                  {tag && (
-                    <span className="rounded bg-chip px-1.5 py-px text-[11px] text-ink-2">{tag}</span>
-                  )}
-                  {dot && <span className="size-1.5 rounded-full bg-dot" aria-label="New" />}
-                </a>
+                {target ? (
+                  <a
+                    href="#"
+                    aria-current={active === target ? 'page' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onSelect?.(target)
+                      onNavigate?.()
+                    }}
+                    className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 font-medium text-ink hover:bg-subtle ${
+                      active === target ? 'bg-chip' : ''
+                    }`}
+                  >
+                    <Icon size={16} strokeWidth={2} aria-hidden="true" />
+                    <span>{label}</span>
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    title="Not part of this prototype"
+                    className="flex cursor-default items-center gap-2.5 rounded-md px-2 py-1.5 text-ink-3/70"
+                  >
+                    <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{label}</span>
+                    {tag && <span className="rounded bg-chip px-1.5 py-px text-[11px] text-ink-3/70">{tag}</span>}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
         ))}
       </div>
 
-      <button
-        type="button"
-        className="mt-2 flex items-center justify-center gap-2 rounded-md border border-line py-2 text-[13px] font-medium text-ink hover:bg-subtle"
-      >
-        <QrCode size={14} aria-hidden="true" />
-        Get the app
-      </button>
     </nav>
   )
 }

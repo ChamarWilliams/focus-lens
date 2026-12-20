@@ -1,6 +1,6 @@
 export type DemoState = 'ready' | 'loading' | 'lowData' | 'error'
 
-export type ProfileTab = 'overview' | 'posts' | 'viewers' | 'focusLens'
+export type ProfileTab = 'overview' | 'focusLens'
 
 /** month is 1–12; either part may be unset. */
 export interface MonthYear {
@@ -116,10 +116,4 @@ export interface Suggestion {
   name: string
   initials: string
   subtitle: string
-}
-
-export interface ProfileViewer {
-  label: string
-  detail: string
-  when: string
 }
