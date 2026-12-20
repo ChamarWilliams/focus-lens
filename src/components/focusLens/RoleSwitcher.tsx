@@ -1,14 +1,21 @@
-import { mockFocusContext } from '../../data/mockTargetRoles'
 import type { CohortId } from '../../types/focusLens'
 import type { StudentProfile } from '../../types/profile'
-import { COHORT_LABELS, desirability } from '../../utils/desirability'
+import { COHORT_LABELS } from '../../utils/desirability'
 import { monogram, monogramColor } from '../../utils/format'
 import { LowDataBadge, TierBadge } from './TierBadge'
 import type { FocusLensState } from './useFocusLensState'
 
 const COHORTS: CohortId[] = ['allHires', 'yourSchool', 'firstTimeInterns']
 
-export function RoleSwitcher({ profile, fl }: { profile: StudentProfile; fl: FocusLensState }) {
+export function RoleSwitcher({
+  profile,
+  fl,
+  onBrowseJobs,
+}: {
+  profile: StudentProfile
+  fl: FocusLensState
+  onBrowseJobs: () => void
+}) {
   return (
     <section className="rounded-xl border border-line p-3.5" aria-labelledby="role-switcher-heading">
       <h3 id="role-switcher-heading" className="text-[14px] font-medium">
@@ -16,9 +23,19 @@ export function RoleSwitcher({ profile, fl }: { profile: StudentProfile; fl: Foc
       </h3>
       <p className="mb-2 text-[12px] text-ink-3">Scores update as your profile changes.</p>
 
+      {fl.roles.length === 0 && (
+        <div className="rounded-lg border border-dashed border-line-strong px-3 py-4 text-center">
+          <p className="text-[13px] font-medium">No tracked roles</p>
+          <p className="mt-1 text-[12px] text-ink-3">Add roles from any job listing.</p>
+          <button type="button" onClick={onBrowseJobs} className="mt-2 text-[12px] font-medium text-link hover:underline">
+            Browse jobs
+          </button>
+        </div>
+      )}
+
       <ul className="space-y-1" role="radiogroup" aria-label="Target role">
         {fl.roles.map((role) => {
-          const r = desirability(profile, mockFocusContext, role, fl.cohortId)
+          const r = fl.readout(profile, role)
           const selected = role.id === fl.roleId
           return (
             <li key={role.id}>

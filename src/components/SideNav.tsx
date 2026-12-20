@@ -51,7 +51,17 @@ export function LogoMark({ size = 28 }: { size?: number }) {
   )
 }
 
-export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
+export type NavTarget = 'jobs'
+
+export function SideNav({
+  onNavigate,
+  active,
+  onSelect,
+}: {
+  onNavigate?: () => void
+  active?: string | null
+  onSelect?: (target: NavTarget) => void
+}) {
   return (
     <nav aria-label="Main" className="flex h-full flex-col px-3 pb-3 pt-3 text-[14px]">
       <div className="mb-4 px-1">
@@ -65,11 +75,15 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
               <li key={label}>
                 <a
                   href="#"
+                  aria-current={active === label ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault()
+                    if (label === 'Jobs') onSelect?.('jobs')
                     onNavigate?.()
                   }}
-                  className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-ink hover:bg-subtle"
+                  className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-ink hover:bg-subtle ${
+                    active === label ? 'bg-chip font-medium' : ''
+                  }`}
                 >
                   <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
                   <span>{label}</span>

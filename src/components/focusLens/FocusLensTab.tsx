@@ -5,7 +5,6 @@ import {
   applyFocusItems,
   buildFocusPlan,
   COHORT_LABELS,
-  desirability,
   FUNNEL_STAGES,
   projectedScore,
   reviewsFor,
@@ -28,19 +27,43 @@ export function FocusLensTab({
   fl,
   onGoToOverview,
   onResetProfile,
+  onBrowseJobs,
 }: {
   profile: StudentProfile
   update: Update
   fl: FocusLensState
   onGoToOverview: () => void
   onResetProfile: () => void
+  onBrowseJobs: () => void
 }) {
   const [sharing, setSharing] = useState(false)
   const notify = useToast()
   const ctx = mockFocusContext
-  const role = fl.roles.find((r) => r.id === fl.roleId) ?? fl.roles[0]!
+  const role = fl.activeRole
   const cohortLabel = COHORT_LABELS[fl.cohortId]
-  const result = desirability(profile, ctx, role, fl.cohortId)
+
+  if (!role) {
+    return (
+      <div className="px-5 py-6">
+        <div className="flex flex-col items-center rounded-xl border border-line px-6 py-10 text-center">
+          <LensDoodle />
+          <p className="mt-4 text-[16px] font-semibold">No roles in Focus Lens yet</p>
+          <p className="mt-2 max-w-md text-[13px] leading-[1.55] text-ink-2">
+            Add a job from the Jobs page to see how you compare with past applicants and what to work on next.
+          </p>
+          <button
+            type="button"
+            onClick={onBrowseJobs}
+            className="mt-4 rounded-md bg-ink px-3.5 py-2 text-[13px] font-medium text-white hover:bg-ink/90"
+          >
+            Browse jobs
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  const result = fl.readout(profile, role)
 
   const header = (
     <div className="mb-4">

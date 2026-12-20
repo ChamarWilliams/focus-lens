@@ -166,6 +166,93 @@ export const mockTargetRoles: TargetRole[] = [
   },
 ]
 
+/**
+ * Roles that have job listings but aren't tracked in Focus Lens until the
+ * student adds them from the Jobs page.
+ */
+export const extraTargetRoles: TargetRole[] = [
+  {
+    id: 'duolingo-ds',
+    company: 'Duolingo',
+    title: 'Data Science Intern, Learning',
+    location: 'Pittsburgh, PA',
+    term: 'Summer 2027',
+    skills: ['Python', 'SQL', 'Statistics', 'pandas', 'A/B testing', 'R', 'Data visualization', 'Causal inference'],
+    skillEvidence: { 'A/B testing': ['a/b test', 'experiment'] },
+    experienceSignals: [
+      { id: 'analysis', label: 'Turned data into a decision someone made', keywords: ['dashboard', 'report', 'insight', 'analysis'] },
+      { id: 'education', label: 'Education or tutoring experience', keywords: ['tutor', 'teaching', 'workshop', 'mentor'] },
+      { id: 'internship', label: 'A previous internship', keywords: [], matchesInternship: true },
+      {
+        id: 'experiment',
+        label: 'Designed or analyzed an experiment',
+        keywords: ['a/b', 'experiment', 'hypothesis', 'randomized'],
+        build: {
+          name: 'Flashcard spacing experiment',
+          description:
+            'Randomized 80 classmates into two review schedules for three weeks, pre-registered the metric, and reported the effect with confidence intervals.',
+        },
+      },
+    ],
+    cohorts: {
+      allHires: cohort([126, 47, 18, 8], [1, 0.9, 0.85, 0.7, 0.6, 0.45, 0.55, 0.35], [0.7, 0.45, 0.55, 0.6], { 2026: 0.45, 2027: 0.4, 2028: 0.15 }, [0.5, 0.35, 0.1, 0.05]),
+      yourSchool: cohort([20, 8, 3, 1], [1, 0.95, 0.8, 0.75, 0.55, 0.4, 0.6, 0.3], [0.75, 0.6, 0.45, 0.5], { 2026: 0.4, 2027: 0.5, 2028: 0.1 }, [0.55, 0.35, 0.1, 0]),
+      firstTimeInterns: cohort([64, 23, 8, 3], [0.95, 0.9, 0.8, 0.7, 0.55, 0.4, 0.5, 0.3], [0.65, 0.55, 0, 0.55], { 2026: 0.35, 2027: 0.45, 2028: 0.2 }, [0.55, 0.3, 0.15, 0]),
+    },
+  },
+  {
+    id: 'figma-product-analytics',
+    company: 'Figma',
+    title: 'Product Analytics Intern',
+    location: 'San Francisco, CA',
+    term: 'Summer 2027',
+    skills: ['SQL', 'Python', 'Data visualization', 'Statistics', 'Product sense', 'dbt', 'Looker', 'Git'],
+    experienceSignals: [
+      { id: 'dashboard', label: 'Shipped a dashboard people used', keywords: ['dashboard', 'charts', 'reporting'] },
+      { id: 'product', label: 'Worked on a product with real users', keywords: ['users', 'app', 'launched', 'shipped'] },
+      { id: 'internship', label: 'A previous internship', keywords: [], matchesInternship: true },
+      {
+        id: 'metrics',
+        label: 'Defined a product metric and tracked it',
+        keywords: ['metric', 'retention', 'funnel', 'activation'],
+        build: {
+          name: 'Course-planner retention funnel',
+          description:
+            'Instrumented the class course-planner app, defined weekly active planners as the north-star metric, and built a retention funnel in SQL.',
+        },
+      },
+    ],
+    cohorts: {
+      allHires: cohort([98, 38, 15, 6], [0.98, 0.75, 0.8, 0.6, 0.55, 0.4, 0.35, 0.45], [0.65, 0.7, 0.5, 0.55], { 2026: 0.5, 2027: 0.35, 2028: 0.15 }, [0.6, 0.3, 0.1, 0]),
+      yourSchool: cohort([16, 6, 2, 1], [1, 0.8, 0.75, 0.55, 0.5, 0.35, 0.3, 0.5], [0.6, 0.75, 0.4, 0.5], { 2026: 0.45, 2027: 0.45, 2028: 0.1 }, [0.55, 0.35, 0.1, 0]),
+      firstTimeInterns: cohort([51, 19, 7, 3], [0.95, 0.7, 0.75, 0.55, 0.6, 0.35, 0.3, 0.4], [0.6, 0.75, 0, 0.5], { 2026: 0.35, 2027: 0.45, 2028: 0.2 }, [0.6, 0.3, 0.1, 0]),
+    },
+  },
+  {
+    // An invented on-campus job with too few past applicants to score.
+    id: 'ridgecrest-library-data',
+    company: 'Ridgecrest State Libraries',
+    title: 'Student Data Assistant',
+    location: 'Tacoma, WA',
+    term: 'Winter 2027',
+    skills: ['Excel', 'SQL', 'Data visualization', 'Python'],
+    experienceSignals: [
+      { id: 'campus', label: 'An on-campus job', keywords: ['tutor', 'lab', 'library', 'campus'] },
+    ],
+    cohorts: {
+      allHires: cohort([9, 4, 3, 2], [0.9, 0.6, 0.5, 0.4], [0.7], { 2027: 0.6, 2028: 0.4 }, [0.7, 0.3, 0, 0]),
+      yourSchool: cohort([9, 4, 3, 2], [0.9, 0.6, 0.5, 0.4], [0.7], { 2027: 0.6, 2028: 0.4 }, [0.7, 0.3, 0, 0]),
+      firstTimeInterns: cohort([5, 2, 2, 1], [0.9, 0.5, 0.5, 0.3], [0.6], { 2027: 0.6, 2028: 0.4 }, [0.8, 0.2, 0, 0]),
+    },
+  },
+]
+
+/** Every role that can be scored: tracked by default first, then the extras. */
+export const allTargetRoles: TargetRole[] = [...mockTargetRoles, ...extraTargetRoles]
+
+/** Roles tracked in Focus Lens before the student changes anything. */
+export const DEFAULT_TRACKED_ROLE_IDS = mockTargetRoles.map((r) => r.id)
+
 /** Invented, stage-verified reviews from past applicants. */
 export const mockStageReviews: StageReview[] = [
   // Stripe
@@ -189,6 +276,13 @@ export const mockStageReviews: StageReview[] = [
   { id: 'rv-d2', roleId: 'datadog-swe-data', stage: 'technical', cohorts: ['firstTimeInterns'], term: 'Summer 2026', processClarity: 4, prepRelevance: 4, replyDays: 5, upvotes: 12, body: 'System design-lite: buffer and ship metrics from many hosts. Talking through retries and back-pressure went well.' },
   { id: 'rv-d3', roleId: 'datadog-swe-data', stage: 'offer', cohorts: [], term: 'Summer 2026', processClarity: 4, prepRelevance: 5, replyDays: 3, upvotes: 10, body: 'Open-source work was a big conversation starter. Bring a PR you’re proud of.' },
   { id: 'rv-d4', roleId: 'datadog-swe-data', stage: 'applied', cohorts: ['yourSchool'], term: 'Summer 2025', processClarity: 3, prepRelevance: 3, replyDays: 12, upvotes: 3, body: 'Recruiter asked about Go experience early. Python is fine but they like seeing some Go.' },
+  // Duolingo
+  { id: 'rv-u1', roleId: 'duolingo-ds', stage: 'oa', cohorts: ['firstTimeInterns'], term: 'Summer 2026', processClarity: 4, prepRelevance: 5, replyDays: 8, upvotes: 15, body: 'Stats-heavy OA: interpret a messy experiment readout and spot the peeking problem. Brushing up on power analysis helped a lot.' },
+  { id: 'rv-u2', roleId: 'duolingo-ds', stage: 'technical', cohorts: ['yourSchool'], term: 'Summer 2026', processClarity: 4, prepRelevance: 4, replyDays: 6, upvotes: 9, body: 'Case interview on why a lesson-completion metric dropped. They wanted a structured list of hypotheses before any SQL.' },
+  { id: 'rv-u3', roleId: 'duolingo-ds', stage: 'offer', cohorts: [], term: 'Summer 2025', processClarity: 5, prepRelevance: 4, replyDays: 4, upvotes: 7, body: 'Final chat was mostly about a past project. Explaining a result I got wrong, and how I caught it, landed better than the wins.' },
+  // Figma
+  { id: 'rv-f1', roleId: 'figma-product-analytics', stage: 'oa', cohorts: ['yourSchool', 'firstTimeInterns'], term: 'Summer 2026', processClarity: 4, prepRelevance: 4, replyDays: 9, upvotes: 11, body: 'SQL take-home on a made-up activation funnel, about two hours. Clear instructions; they said readable queries matter more than clever ones.' },
+  { id: 'rv-f2', roleId: 'figma-product-analytics', stage: 'technical', cohorts: ['firstTimeInterns'], term: 'Summer 2026', processClarity: 3, prepRelevance: 4, replyDays: 7, upvotes: 6, body: 'Product-sense round: pick a metric for a new feature and defend it. Practicing out loud with a friend was the best prep I did.' },
   // Zillow (too few applicants to show)
   { id: 'rv-z1', roleId: 'zillow-ds', stage: 'technical', cohorts: ['firstTimeInterns'], term: 'Summer 2026', processClarity: 4, prepRelevance: 4, replyDays: 8, upvotes: 2, body: 'Regression case study on home prices; explain your assumptions.' },
 ]

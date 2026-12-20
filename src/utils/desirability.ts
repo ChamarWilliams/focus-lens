@@ -353,3 +353,9 @@ export function stageAggregates(
     }
   })
 }
+
+/** Median days to hear back across all of a role's reviews in a cohort; null without reviews. */
+export function roleMedianReplyDays(reviews: StageReview[], role: TargetRole, cohortId: CohortId): number | null {
+  if (!meetsPrivacyThreshold(role, cohortId)) return null
+  return median(reviewsFor(reviews, role.id, cohortId).map((r) => r.replyDays))
+}

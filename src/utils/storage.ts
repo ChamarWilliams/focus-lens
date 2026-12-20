@@ -4,6 +4,8 @@ import type { FunnelStage, StageReview } from '../types/focusLens'
 
 const REVIEWS_KEY = 'focus-lens:reviews:v1'
 const UPVOTES_KEY = 'focus-lens:upvotes:v1'
+const TRACKED_KEY = 'focus-lens:tracked-roles:v1'
+const SAVED_JOBS_KEY = 'focus-lens:saved-jobs:v1'
 
 const STAGES: FunnelStage[] = ['applied', 'oa', 'technical', 'offer']
 const COHORTS = ['yourSchool', 'firstTimeInterns']
@@ -64,10 +66,35 @@ export function saveUpvotes(ids: Set<string>) {
   write(UPVOTES_KEY, [...ids])
 }
 
+function readStrings(key: string): string[] | null {
+  const v = read(key)
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : null
+}
+
+/** Tracked Focus Lens role ids, or null if never saved (use the defaults). */
+export function loadTrackedRoles(known: string[]): string[] | null {
+  const ids = readStrings(TRACKED_KEY)
+  return ids ? [...new Set(ids.filter((id) => known.includes(id)))] : null
+}
+
+export function saveTrackedRoles(ids: string[]) {
+  write(TRACKED_KEY, ids)
+}
+
+export function loadSavedJobs(): Set<string> {
+  return new Set(readStrings(SAVED_JOBS_KEY) ?? [])
+}
+
+export function saveSavedJobs(ids: Set<string>) {
+  write(SAVED_JOBS_KEY, [...ids])
+}
+
 export function clearDemoStorage() {
   try {
     localStorage.removeItem(REVIEWS_KEY)
     localStorage.removeItem(UPVOTES_KEY)
+    localStorage.removeItem(TRACKED_KEY)
+    localStorage.removeItem(SAVED_JOBS_KEY)
   } catch {
     // ignore
   }
